@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html> 
+
+
+<head>  
+    
+<link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+    <div class="hero-bg"></div>
+<script>
+  tsParticles.load("tsparticles", {
+    background: {
+      color: "#000000"
+    },
+    particles: {
+      number: {
+        value: 60
+      },
+      color: {
+        value: "#ffffff"
+      },
+      shape: {
+        type: "circle"
+      },
+      opacity: {
+        value: 0.3
+      },
+      size: {
+        value: 2
+      },
+      move: {
+        enable: true,
+        speed: 1
+      }
+    }
+  });
+</script>
+
+    <nav> 
+     
+        <div class=" brandcontainer"></div>
+        <h2 class=" title"> ARGIE.PORTFOLIO</h2>
+
+        <div class=" linkscontainer">
+                <a class="links" href="#home"> Home</a>
+                <a class="links" href="#about"> About</a>
+                <a class="links" href="#skills"> Skills</a>
+                <a class="links" href="#projects"> Projects</a>
+                <a class="links" href="#contact"> Contact</a>
+        </div>
+    </nav>
+
+
+<section id="home">
+  <div class="Home-section">
+    <h1 class="content1">
+      Hi there!, I'm <br> <span id="typing-name"></span>
+    </h1>
+
+    <p> Aspiring Virtual Assistant/Web Developer</p>
+    <p>
+      I take care of the behind-the-scenes work with precision and care, <br> allowing you to focus on expanding your ideas and reaching your goals.
+    </p>
+
+    <div class="home-buttons">
+      <a href="#about" class="btn">About me</a>
+      <a href="Manlapaz_Argie-Resume.pdf" download class="resume-btn">
+        <i class="fas fa-download"></i> Download My Resume
+      </a>
+    </div>
+  </div>
+
+  <div class="home-image">
+    <img src="argie.jpg" alt="Argie Profile">
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const typingElement = document.getElementById('typing-name');
+    const text = "Argie A. Manlapaz";
+    let i = 0;
+    let isDeleting = false;
+    let speed = 150;
+
+    function typeLoop() {
+      if (!isDeleting && i <= text.length) {
+        typingElement.textContent = text.substring(0, i);
+        i++;
+        speed = 150;
+      } 
+      else if (isDeleting && i >= 0) {
+        typingElement.textContent = text.substring(0, i);
+        i--;
+        speed = 100;
+      }
+
+      if (i === text.length) {
+        isDeleting = true;
+        speed = 1200;
+      } 
+      else if (i === 0 && isDeleting) {
+        isDeleting = false;
+        speed = 500;
+      }
+
+      setTimeout(typeLoop, speed);
+    }
+
+    typeLoop();
+  });
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const image = document.querySelector(".home-image img");
+
+    image.addEventListener("mousemove", (e) => {
+        const rect = image.getBoundingClientRect();
+        const x = e.clientX - rect.left; // mouse X relative to image
+        const y = e.clientY - rect.top;  // mouse Y relative to image
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        // Map mouse position to tilt angles (-15 to +15 degrees)
+        const rotateX = ((y - centerY) / centerY) * 10; 
+        const rotateY = ((x - centerX) / centerX) * 10;
+
+        image.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+    });
+
+    image.addEventListener("mouseleave", () => {
+        image.classList.add("reset");
+        setTimeout(() => {
+            image.classList.remove("reset");
+        }, 200);
+    });
+
+    // Mobile touch effect
+    image.addEventListener("touchstart", () => {
+        image.style.transform = "rotateX(8deg) rotateY(-8deg) scale(1.05)";
+    });
+
+    image.addEventListener("touchend", () => {
+        image.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+    });
+});
+</script>
+
+
+     <br> <br>
+
+
+
+  <section class="about-section" id="about">
+  <div class="about-container fade-up delay-1">
+    <!-- Left: Image -->
+    <div class="about-image fade-up delay-2">
+      <img src="toga.jpg" alt="Argie Manlapaz">
+    </div>
+
+    <!-- Right: Info -->
+    <div class="about-content fade-up delay-3">
+      <h2>About Me</h2>
+      <p>
+        I’m a <strong>results-driven</strong>  Virtual Assistant, Quality Assurance Specialist, Cold Caller, and an aspiring Web Developer
+        dedicated to helping businesses stay 
+        <span class="highlight">organized, efficient, and client-focused</span>.
+      </p>
+      <p>
+        With hands-on experience in <strong>cold calling, quality assurance, 
+        administrative support, and customer service</strong>, I specialize 
+        in streamlining workflows, managing schedules, and ensuring tasks are 
+        completed with precision the first time. I bring a meticulous eye for 
+        detail, a commitment to accuracy, and the adaptability to excel in 
+        fast-paced environments.
+      </p>
+      <p>
+        Over the years, I’ve worked with companies in <strong>sales, education, 
+        and customer support</strong>, helping teams meet targets, improve 
+        processes, and maintain exceptional quality standards. My background 
+        in <strong>Accounting Information Systems</strong> gives me strong 
+        analytical, data management, and problem-solving skills.
+      </p>
+      <h3>My Approach</h3>
+      <p>
+        I’m passionate about helping my clients work smarter by taking care of the tasks that keep their business running smoothly. Whether it’s keeping an inbox organized, maintaining quality standards, or managing operations behind the scenes, I handle every detail with precision and care. My goal is simple:<strong>  you focus on growing your business — I’ll make sure everything else is in order.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+const faders = document.querySelectorAll('.fade-up');
+
+const appearOptions = {
+  threshold: 0.2,
+  rootMargin: "0px 0px -50px 0px"
+};
+
+const appearOnScroll = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show'); // element is visible
+    } else {
+      entry.target.classList.remove('show'); // element is hidden when scrolling up
+    }
+  });
+}, appearOptions);
+
+faders.forEach(fader => {
+  appearOnScroll.observe(fader);
+});
+</script>
+<section id="skills" class="skills-section">
+  <div class="skills-container">
+
+    <!-- Skills -->
+    <div class="skills-block delay-1">
+      <h2>Skills</h2>
+      <ul>
+        <li><strong>Quality Assurance & Data Review</strong> – Ensuring accuracy and compliance in every detail.</li>
+        <li><strong>Email & Calendar Management</strong> – Keeping schedules and communications organized.</li>
+        <li><strong>Research & Data Analysis</strong> – Gathering insights to support decision-making.</li>
+        <li><strong>Sales Support / Cold Calling</strong> – Engaging prospects and building client relationships.</li>
+        <li><strong>Communication Skills</strong> – Clear, professional, and client-focused interactions.</li>
+        <li><strong>Client Relationship Management</strong> – Building strong relationships with clients through clear communication, and excellent service delivery.</li>
+      </ul>
+    </div>
+
+    <!-- Tools -->
+    <div class="skills-block delay-2">
+      <h2>Tools</h2>
+      <h3>Communication / Email / Calendar</h3>
+      <div class="tools-list">
+        <span>Zoom</span><span>Google Meet</span><span>Microsoft Teams</span><span>Telegram</span>
+        <span>Viber</span><span>WhatsApp</span><span>Skype</span><span>Google Calendar</span>
+        <span>Gmail</span><span>Calltools</span><span>Loom</span><span>Discord</span>
+      </div>
+
+      <h3>Project Management</h3>
+      <div class="tools-list">
+        <span>Trello</span><span>Propernetics</span><span>Notion</span><span>Google Workspace</span>
+      </div>
+
+      <h3>Social Media & Content Creation</h3>
+      <div class="tools-list">
+        <span>CapCut</span><span>Canva</span><span>Instagram</span><span>Facebook</span>
+        <span>LinkedIn</span><span>Twitter</span>
+      </div>
+
+      <h3>Documents & Payment</h3>
+      <div class="tools-list">
+        <span>iLovePDF</span><span>WPS Office</span><span>Microsoft Office</span><span>PayPal</span>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div class="skills-block delay-3">
+      <h2>Services Offered</h2>
+      <ul>
+        <li>Administrative Support</li>
+        <li>Quality Assurance & Data Checking</li>
+        <li>Calendar & Email Management</li>
+        <li>Research & Reporting</li>
+        <li>Cold Calling & Lead Generation</li>
+        <li>Customer Service Support</li>
+        <li>Graphic Design and Web development</li>
+        <li>Funnel Design and Content creation</li>
+        <li>Basic HTML and CSS - Vibe coding</li>
+        <li>Document Formatting & Presentation Design</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+<script>
+  const skillBlocks = document.querySelectorAll('.skills-block');
+
+  function revealOnScroll() {
+    skillBlocks.forEach(block => {
+      const blockTop = block.getBoundingClientRect().top;
+      const triggerPoint = window.innerHeight * 0.85;
+      if (blockTop < triggerPoint && blockTop > 0) {
+        block.classList.add('show'); // scroll down
+      } else {
+        block.classList.remove('show'); // scroll up
+      }
+    });
+  }
+
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+</script>
+
+
+<!-- PROJECT SECTION-->
+<section id="projects" class="projects-section">
+  <h2 id="projects-title">My sample projects</h2>
+
+  <div class="slider-wrapper">
+    <button class="slider-btn left">&#10094;</button>
+    <div class="slider-track">
+
+      <div class="slide">
+        <h3>AnrchyClothing Website</h3>
+        <iframe src="https://cmbyn04072001.github.io/final-web/" frameborder="0"></iframe>
+      </div>
+
+      <div class="slide">
+        <h3>CCSFP Facebook Page</h3>
+        <iframe src="https://www.facebook.com/plugins/page.php?href=https://www.facebook.com/profile.php?id=100085710002667&tabs=timeline&adapt_container_width=true&show_facepile=true&small_header=false&hide_cover=false&transparent=true" scrolling="yes"></iframe>
+      </div>
+
+      <div class="slide">
+        <h3>Clothing Content Creation</h3>
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@cmbyn0407/video/7461945897312587015" data-video-id="7461945897312587015"><section></section></blockquote>
+      </div>
+
+      <div class="slide">
+        <h3>Tiktok Content Creation</h3>
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@cmbyn0407/video/7533250870767570194" data-video-id="7533250870767570194"><section></section></blockquote>
+      </div>
+
+      <div class="slide">
+        <h3>WearMura FB Page</h3>
+        <iframe src="https://www.facebook.com/plugins/page.php?href=https://www.facebook.com/profile.php?id=100063745287176&tabs=timeline&adapt_container_width=true&show_facepile=true&small_header=false&hide_cover=false&transparent=true" scrolling="yes"></iframe>
+      </div>
+
+      <div class="slide">
+        <h3>AnrchyClothing FB Page</h3>
+        <iframe src="https://www.facebook.com/plugins/page.php?href=https://www.facebook.com/anrchyclothingline&tabs=timeline&adapt_container_width=true&show_facepile=true&small_header=false&hide_cover=false&transparent=true" scrolling="yes"></iframe>
+      </div>
+
+    </div>
+    <button class="slider-btn right">&#10095;</button>
+  </div>
+
+  <div class="dots">
+    <!-- Dots will be generated by JS -->
+  </div>
+</section>
+<script async src="https://www.tiktok.com/embed.js"></script>
+
+<script>
+const track = document.querySelector('.slider-track'); 
+const slides = Array.from(document.querySelectorAll('.slide'));
+const leftBtn = document.querySelector('.slider-btn.left');
+const rightBtn = document.querySelector('.slider-btn.right');
+const dotsContainer = document.querySelector('.dots');
+
+let currentIndex = 0;
+
+// Create dots
+slides.forEach((_, i) => {
+  const dot = document.createElement('span');
+  if(i===0) dot.classList.add('active');
+  dot.addEventListener('click', () => {
+    currentIndex = i;
+    updateSlider();
+  });
+  dotsContainer.appendChild(dot);
+});
+const dots = Array.from(document.querySelectorAll('.dots span'));
+
+function updateSlider() {
+  track.style.transform = `translateX(-${currentIndex * 100}%)`;
+  dots.forEach(d => d.classList.remove('active'));
+  dots[currentIndex].classList.add('active');
+}
+
+// Buttons
+rightBtn.addEventListener('click', () => {
+  currentIndex = (currentIndex + 1) % slides.length;
+  updateSlider();
+});
+leftBtn.addEventListener('click', () => {
+  currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+  updateSlider();
+});
+
+// Optional: Auto-slide every 8 seconds
+// setInterval(() => {
+//   currentIndex = (currentIndex + 1) % slides.length;
+//   updateSlider();
+// }, 8000);
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const typingElement = document.getElementById('projects-title');
+    const text = "My sample projects";
+    let i = 0;
+    let isDeleting = false;
+    let speed = 150;
+
+    function typeLoop() {
+      if (!isDeleting && i <= text.length) {
+        typingElement.textContent = text.substring(0, i);
+        i++;
+        speed = 150;
+      } 
+      else if (isDeleting && i >= 0) {
+        typingElement.textContent = text.substring(0, i);
+        i--;
+        speed = 100;
+      }
+
+      if (i === text.length) {
+        isDeleting = true;
+        speed = 1200;
+      } 
+      else if (i === 0 && isDeleting) {
+        isDeleting = false;
+        speed = 500;
+      }
+
+      setTimeout(typeLoop, speed);
+    }
+
+    typeLoop();
+  });
+</script>
+
+<br> <br> <br> <br> <br> <br>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+  <h2 class="section-title">Contact Me</h2>
+
+  <div class="contact-container">
+    <div class="contact-info floating">
+      <p>
+        <span class="icon">
+          <!-- Email SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="rgb(255,196,1)" viewBox="0 0 24 24" width="24" height="24">
+            <path d="M12 13.065l-11-7.065h22l-11 7.065zm0 2.935l-12-8v12h24v-12l-12 8z"/>
+          </svg>
+        </span>
+        <strong>Email: </strong> <a href="mailto:argiemanlapaz07@gmail.com">argiemanlapaz07@gmail.com</a>
+      </p>
+      <p>
+        <span class="icon">
+          <!-- Phone SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="rgb(255,196,1)" viewBox="0 0 24 24" width="24" height="24">
+            <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21 11.36 11.36 0 003.55.57 1 1 0 011 1V20a1 1 0 01-1 1C10.5 21 3 13.5 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.22.2 2.41.57 3.55a1 1 0 01-.21 1.11l-2.24 2.13z"/>
+          </svg>
+        </span>
+        <strong>Phone:</strong> <a href="tel:+639912835512">+63 9912835512</a>
+      </p>
+      <p>
+        <span class="icon">
+          <!-- Location SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="rgb(255,196,1)" viewBox="0 0 24 24" width="24" height="24">
+            <path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+          </svg>
+        </span>
+        <strong>Address:</strong> Pampanga, Philippines
+      </p>
+    </div>
+
+    <form class="contact-form floating" action="mailto:argiemanlapaz07@gmail.com" method="post" enctype="text/plain">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<br> <br> <br> <br> <br> <br><br> 
+
+<!-- Footer -->
+<footer class="footer-section">
+  <div class="footer-content">
+    <p>&copy; 2025 Argie Manlapaz. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="https://www.facebook.com/argie0721/" target="_blank">Facebook</a> | 
+      <a href="https://www.linkedin.com/in/argie-manlapaz-490278157?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">LinkedIn</a> | 
+       <a href="https://www.tiktok.com/@cmbyn0407" target="_blank">TikTok</a> 
+    </div>
+  </div>
+</footer>
+
+</body>
+
+</html>
